@@ -455,3 +455,130 @@
 .wf-espera.wf-nodo-horizontal .wf-espera-tramos > .wf-peine-diente {
   min-height: 22px;
 }
+
+/*
+ * La espera y la interrupción como tarjeta (sin transparencia): el nombre en la franja de arriba y el círculo de borde doble en
+ * el cuerpo, que es lo que dice que el flujo se detiene. Una interrupción que no desvía lleva el borde de la tarjeta punteado.
+ */
+.wf-espera-tarjeta {
+  min-width: 170px;
+  text-align: left;
+}
+
+.wf-nodo.wf-espera-tarjeta-lateral {
+  border: 1.5px dashed var(--wf-linea, #a1a1aa);
+}
+
+.wf-espera-tarjeta > .wf-espera-franja {
+  color: var(--wf-texto, #27272a);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.wf-espera-tarjeta-cuerpo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wf-espera-tarjeta .wf-espera-circulo {
+  box-shadow:
+    inset 0 0 0 1.5px var(--wf-espera-trazo),
+    inset 0 0 0 4.5px var(--wf-tarjeta, #ffffff),
+    inset 0 0 0 6px var(--wf-espera-trazo);
+}
+
+.wf-espera-tarjeta .wf-espera-lateral {
+  box-shadow:
+    inset 0 0 0 3px var(--wf-tarjeta, #ffffff),
+    inset 0 0 0 4.5px var(--wf-espera-trazo);
+}
+
+.react-flow__node.selected .wf-espera-tarjeta .wf-espera-circulo {
+  --wf-espera-trazo: var(--wf-acento, #3b82f6);
+}
+
+/* Con un solo punto: los eventos listados al lado del círculo, solo para leer. */
+.wf-espera-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--wf-tenue, #71717a);
+  font-size: 10px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.wf-espera-lista > li::before {
+  content: '→ ';
+}
+
+/* Con filas: ocupan lo que queda al lado del círculo y cada punto llega hasta el borde derecho de la tarjeta. */
+.wf-espera-filas {
+  flex: 1;
+  margin-top: 0;
+}
+
+.wf-espera-filas > span:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+/* La compacta: el círculo chico va en la franja, junto al nombre y su tipo. */
+.wf-espera-franja-compacta > .wf-espera-franja {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+}
+
+.wf-espera-circulo.wf-espera-circulo-chico {
+  width: 22px;
+  height: 22px;
+  box-shadow:
+    inset 0 0 0 1.25px var(--wf-espera-trazo),
+    inset 0 0 0 3px var(--wf-suave, #f4f4f5),
+    inset 0 0 0 4.25px var(--wf-espera-trazo);
+  background: var(--wf-suave, #f4f4f5);
+}
+
+.wf-espera-franja-nombre {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.wf-espera-franja-nombre > small {
+  color: var(--wf-tenue, #71717a);
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.wf-espera-solo-franja > .wf-espera-franja {
+  border-bottom: none;
+  border-radius: 7px;
+}
+
+/* El nombre del evento sobre la flecha, cuando la espera tiene un solo punto de salida. */
+.wf-flecha-rotulo {
+  position: absolute;
+  padding: 1px 6px;
+  border: 1px solid var(--wf-borde, #e4e4e7);
+  border-radius: 9px;
+  background: var(--wf-tarjeta, #ffffff);
+  color: var(--wf-tenue, #71717a);
+  font-family: var(--wf-fuente);
+  font-size: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.wf-flecha-rotulo-iluminado {
+  border-color: var(--wf-acento, #3b82f6);
+  color: var(--wf-acento, #3b82f6);
+}

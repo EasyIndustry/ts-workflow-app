@@ -2,21 +2,23 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { Edge } from '@xyflow/react'
 import { Lienzo } from '../canvas/Lienzo'
 import type { Orientacion } from '../canvas/orientacion'
-import { ContextoEstiloDeDecision, type EstiloDeDecision } from './estilo'
-import { TIPOS_DE_NODO, type NodoDeFlujo } from './index'
+import { ContextoEstiloDeDecision, ContextoEstiloDeEspera, type EstiloDeDecision, type EstiloDeEspera } from './estilo'
+import { TIPOS_DE_FLECHA, TIPOS_DE_NODO, type NodoDeFlujo } from './index'
 
 /**
  * Cada story muestra un tipo de nodo solo en el lienzo. En «Todos» están juntos, sin flechas, para probar cómo se conectan. En
  * «Conectados» ya tienen flechas y están amontonados, para probar «Acomodar». La orientación y cómo se
  * dibujan las decisiones se eligen en el panel «Controls».
  */
-function Muestra({ nodos, flechas = [], orientacion, decision = 'peine' }: { nodos: NodoDeFlujo[]; flechas?: Edge[]; orientacion?: Orientacion; decision?: EstiloDeDecision }) {
+function Muestra({ nodos, flechas = [], orientacion, decision = 'peine', espera = 'franja' }: { nodos: NodoDeFlujo[]; flechas?: Edge[]; orientacion?: Orientacion; decision?: EstiloDeDecision; espera?: EstiloDeEspera }) {
   return (
+    <ContextoEstiloDeEspera.Provider value={espera}>
     <ContextoEstiloDeDecision.Provider value={decision}>
     <div style={{ height: '100vh' }}>
-      <Lienzo<NodoDeFlujo> nodeTypes={TIPOS_DE_NODO} orientacion={orientacion} defaultNodes={nodos} defaultEdges={flechas} fitView fitViewOptions={{ maxZoom: 1.5 }} minZoom={0.1} />
+      <Lienzo<NodoDeFlujo> nodeTypes={TIPOS_DE_NODO} edgeTypes={TIPOS_DE_FLECHA} orientacion={orientacion} defaultNodes={nodos} defaultEdges={flechas} fitView fitViewOptions={{ maxZoom: 1.5 }} minZoom={0.1} />
     </div>
     </ContextoEstiloDeDecision.Provider>
+    </ContextoEstiloDeEspera.Provider>
   )
 }
 
@@ -24,10 +26,11 @@ const meta = {
   title: 'Nodos',
   component: Muestra,
   // La orientación se cambia desde el panel «Controls» de Storybook.
-  args: { orientacion: 'vertical', decision: 'peine' },
+  args: { orientacion: 'vertical', decision: 'peine', espera: 'franja' },
   argTypes: {
     orientacion: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
     decision: { control: 'inline-radio', options: ['peine', 'tarjeta', 'rombo'] },
+    espera: { control: 'inline-radio', options: ['punto', 'filas', 'franja', 'circulo'] },
   },
 } satisfies Meta<typeof Muestra>
 

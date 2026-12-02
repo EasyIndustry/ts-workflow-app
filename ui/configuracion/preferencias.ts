@@ -10,11 +10,13 @@ export interface Preferencias {
   guardado: 'automatico' | 'manual'
   /** Cómo se dibuja una decisión. */
   decision: 'peine' | 'tarjeta' | 'rombo'
+  /** Cómo se dibujan las esperas y las interrupciones. */
+  espera: 'punto' | 'filas' | 'franja' | 'circulo'
   /** Dónde pone «Acomodar» las interrupciones. */
   entradas: 'primera-capa' | 'junto-al-destino' | 'carril'
 }
 
-export const PREFERENCIAS_DE_FABRICA: Preferencias = { inspector: 'barra', orientacion: 'vertical', guardado: 'automatico', decision: 'peine', entradas: 'carril' }
+export const PREFERENCIAS_DE_FABRICA: Preferencias = { inspector: 'barra', orientacion: 'vertical', guardado: 'automatico', decision: 'peine', espera: 'franja', entradas: 'carril' }
 
 /**
  * Los ajustes que muestra la configuración. Sumar uno es agregar una entrada acá y su campo en `Preferencias`: la pantalla se arma
@@ -44,6 +46,16 @@ export const AJUSTES: readonly { clave: keyof Preferencias; titulo: string; opci
       { valor: 'peine', nombre: 'Peine', detalle: 'El rombo, y de cada salida un tramo recto con su texto a lo largo. Crece con las ramas.' },
       { valor: 'tarjeta', nombre: 'Tarjeta', detalle: 'La pregunta y una fila por rama, como una tabla. La más compacta con muchas ramas.' },
       { valor: 'rombo', nombre: 'Rombo fijo', detalle: 'El rombo de tamaño fijo, con los textos al costado. Alcanza para dos o tres ramas.' },
+    ],
+  },
+  {
+    clave: 'espera',
+    titulo: 'Cómo se dibujan las esperas e interrupciones',
+    opciones: [
+      { valor: 'franja', nombre: 'Tarjeta compacta', detalle: 'El círculo chico junto al nombre, arriba, y una fila por evento debajo.' },
+      { valor: 'punto', nombre: 'Tarjeta con un punto', detalle: 'El nombre arriba y el círculo adentro. Todas las flechas salen de un punto y llevan el nombre de su evento.' },
+      { valor: 'filas', nombre: 'Tarjeta con filas', detalle: 'El círculo a la izquierda y una fila por evento, cada una con su punto en el borde.' },
+      { valor: 'circulo', nombre: 'Círculo suelto', detalle: 'El círculo de borde doble, con el nombre al lado y un tramo por evento.' },
     ],
   },
   {
