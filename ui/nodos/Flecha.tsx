@@ -20,22 +20,25 @@ function puntoDeLaCurva(t: number, sx: number, sy: number, sp: Position, tx: num
 }
 
 /**
- * La flecha de siempre. Cuando la espera se dibuja con un solo punto de salida, la flecha lleva el nombre de su evento a mitad de
+ * La flecha de siempre. Se ilumina cuando se selecciona uno de los nodos que une. Cuando la espera se dibuja con un solo punto de salida, la flecha lleva el nombre de su evento a mitad de
  * camino: si no, no se sabría cuál es cuál.
  */
-export function Flecha({ id, source, sourceHandleId, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, markerEnd, style, interactionWidth }: EdgeProps) {
+export function Flecha({ id, source, target, selected, sourceHandleId, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, markerEnd, style, interactionWidth }: EdgeProps) {
   const [camino] = getBezierPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition })
   const estilo = useEstiloDeEspera()
   const nodo = useInternalNode(source)
+  const destino = useInternalNode(target)
+  // Si está seleccionado alguno de los dos nodos que une (o la flecha misma), la flecha se ilumina con el color de acento.
+  const iluminada = Boolean(selected || nodo?.selected || destino?.selected)
   const datos = nodo?.type === 'evento' ? (nodo.data as DatosEvento) : undefined
   const rotulo = estilo === 'punto' && datos?.variante === 'espera' ? datos.eventos?.find((e) => e.id === sourceHandleId)?.nombre : undefined
   const [x, y] = rotulo ? puntoDeLaCurva(0.5, sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition) : [0, 0]
   return (
     <>
-      <BaseEdge id={id} path={camino} markerEnd={markerEnd} style={style} interactionWidth={interactionWidth} />
+      <BaseEdge id={id} path={camino} markerEnd={markerEnd} style={iluminada ? { ...style, stroke: 'var(--wf-acento)', strokeWidth: 2 } : style} interactionWidth={interactionWidth} />
       {rotulo && (
         <EdgeLabelRenderer>
-          <div className="wf-flecha-rotulo" style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` }}>
+          <div className={iluminada ? 'wf-flecha-rotulo wf-flecha-rotulo-iluminado' : 'wf-flecha-rotulo'} style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` }}>
             {rotulo}
           </div>
         </EdgeLabelRenderer>

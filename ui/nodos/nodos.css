@@ -577,3 +577,8 @@
   white-space: nowrap;
   pointer-events: none;
 }
+
+.wf-flecha-rotulo-iluminado {
+  border-color: var(--wf-acento, #3b82f6);
+  color: var(--wf-acento, #3b82f6);
+}
