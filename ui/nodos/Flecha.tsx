@@ -1,6 +1,8 @@
 import { BaseEdge, EdgeLabelRenderer, getBezierPath, Position, useInternalNode, type EdgeProps, type EdgeTypes } from '@xyflow/react'
 import type { DatosEvento } from '../../modelo/nodos.js'
-import { useEstiloDeEspera } from './estilo'
+import { useOrientacion } from '../canvas/orientacion'
+import { useEstiloDeEspera, useFormaDeVuelta } from './estilo'
+import { caminoDeVuelta, esVuelta, type Caja } from './vueltas'
 
 /** Un punto de la curva de la flecha, a una fracción `t` del camino, con los mismos puntos de control que usa React Flow. */
 function puntoDeLaCurva(t: number, sx: number, sy: number, sp: Position, tx: number, ty: number, tp: Position) {
@@ -24,15 +26,20 @@ function puntoDeLaCurva(t: number, sx: number, sy: number, sp: Position, tx: num
  * camino: si no, no se sabría cuál es cuál.
  */
 export function Flecha({ id, source, target, selected, sourceHandleId, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, markerEnd, style, interactionWidth }: EdgeProps) {
-  const [camino] = getBezierPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition })
   const estilo = useEstiloDeEspera()
+  const forma = useFormaDeVuelta()
+  const horizontal = useOrientacion() === 'horizontal'
   const nodo = useInternalNode(source)
   const destino = useInternalNode(target)
+  const caja = (n: typeof nodo): Caja | undefined => (n ? { x: n.internals.positionAbsolute.x, y: n.internals.positionAbsolute.y, ancho: n.measured.width ?? 0, alto: n.measured.height ?? 0 } : undefined)
+  // Una flecha que vuelve hacia atrás se dibuja con la forma elegida; las demás, con la curva de fábrica.
+  const vuelta = forma !== 'curva' && esVuelta(sourceX, sourceY, targetX, targetY, horizontal) ? caminoDeVuelta(forma, sourceX, sourceY, targetX, targetY, horizontal, caja(nodo), caja(destino)) : undefined
+  const [camino] = vuelta ? [vuelta.camino] : getBezierPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition })
   // Si está seleccionado alguno de los dos nodos que une (o la flecha misma), la flecha se ilumina con el color de acento.
   const iluminada = Boolean(selected || nodo?.selected || destino?.selected)
   const datos = nodo?.type === 'evento' ? (nodo.data as DatosEvento) : undefined
   const rotulo = estilo === 'punto' && datos?.variante === 'espera' ? datos.eventos?.find((e) => e.id === sourceHandleId)?.nombre : undefined
-  const [x, y] = rotulo ? puntoDeLaCurva(0.5, sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition) : [0, 0]
+  const [x, y] = !rotulo ? [0, 0] : vuelta ? vuelta.rotulo : puntoDeLaCurva(0.5, sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition)
   return (
     <>
       <BaseEdge id={id} path={camino} markerEnd={markerEnd} style={iluminada ? { ...style, stroke: 'var(--wf-acento)', strokeWidth: 2 } : style} interactionWidth={interactionWidth} />
