@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Panel, type Node } from '@xyflow/react'
 import { rolParaAcomodar, type NodoGuardado } from '../../modelo/nodos.js'
 import { FLECHAS_GRANDES, NODOS_GRANDES } from '../ejemploGrande'
-import { TIPOS_DE_NODO, type NodoDeFlujo } from '../nodos'
+import { TIPOS_DE_FLECHA, TIPOS_DE_NODO, type NodoDeFlujo } from '../nodos'
 import { ContextoEstiloDeDecision, type EstiloDeDecision } from '../nodos/estilo'
 import type { UbicacionDeEntradas } from './acomodo'
 import { Lienzo } from './Lienzo'
@@ -29,6 +29,7 @@ function Propuesta({ entradas, orientacion, decision, compacta = false }: { entr
     <ContextoEstiloDeDecision.Provider value={decision}>
       <Lienzo<NodoDeFlujo>
         nodeTypes={TIPOS_DE_NODO}
+        edgeTypes={TIPOS_DE_FLECHA}
         orientacion={orientacion}
         acomodo={{ entradas, rolDeNodo }}
         defaultNodes={NODOS_GRANDES}

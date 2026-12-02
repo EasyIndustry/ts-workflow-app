@@ -1,0 +1,48 @@
+import { BaseEdge, EdgeLabelRenderer, getBezierPath, Position, useInternalNode, type EdgeProps, type EdgeTypes } from '@xyflow/react'
+import type { DatosEvento } from '../../modelo/nodos.js'
+import { useEstiloDeEspera } from './estilo'
+
+/** Un punto de la curva de la flecha, a una fracción `t` del camino, con los mismos puntos de control que usa React Flow. */
+function puntoDeLaCurva(t: number, sx: number, sy: number, sp: Position, tx: number, ty: number, tp: Position) {
+  const control = (x: number, y: number, lado: Position, ox: number, oy: number) => {
+    const horizontal = lado === Position.Left || lado === Position.Right
+    const distancia = horizontal ? Math.abs(ox - x) : Math.abs(oy - y)
+    const corrimiento = Math.max(distancia * 0.5, 25)
+    if (lado === Position.Right) return [x + corrimiento, y]
+    if (lado === Position.Left) return [x - corrimiento, y]
+    if (lado === Position.Bottom) return [x, y + corrimiento]
+    return [x, y - corrimiento]
+  }
+  const [c1x, c1y] = control(sx, sy, sp, tx, ty) as [number, number]
+  const [c2x, c2y] = control(tx, ty, tp, sx, sy) as [number, number]
+  const u = 1 - t
+  return [u * u * u * sx + 3 * u * u * t * c1x + 3 * u * t * t * c2x + t * t * t * tx, u * u * u * sy + 3 * u * u * t * c1y + 3 * u * t * t * c2y + t * t * t * ty]
+}
+
+/**
+ * La flecha de siempre. Cuando la espera se dibuja con un solo punto de salida, la flecha lleva el nombre de su evento a mitad de
+ * camino: si no, no se sabría cuál es cuál.
+ */
+export function Flecha({ id, source, sourceHandleId, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, markerEnd, style, interactionWidth }: EdgeProps) {
+  const [camino] = getBezierPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition })
+  const estilo = useEstiloDeEspera()
+  const nodo = useInternalNode(source)
+  const datos = nodo?.type === 'evento' ? (nodo.data as DatosEvento) : undefined
+  const rotulo = estilo === 'punto' && datos?.variante === 'espera' ? datos.eventos?.find((e) => e.id === sourceHandleId)?.nombre : undefined
+  const [x, y] = rotulo ? puntoDeLaCurva(0.5, sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition) : [0, 0]
+  return (
+    <>
+      <BaseEdge id={id} path={camino} markerEnd={markerEnd} style={style} interactionWidth={interactionWidth} />
+      {rotulo && (
+        <EdgeLabelRenderer>
+          <div className="wf-flecha-rotulo" style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` }}>
+            {rotulo}
+          </div>
+        </EdgeLabelRenderer>
+      )}
+    </>
+  )
+}
+
+/** Los tipos de flecha, para pasarle al lienzo en `edgeTypes`: la de fábrica, con el rótulo cuando hace falta. */
+export const TIPOS_DE_FLECHA = { default: Flecha } satisfies EdgeTypes

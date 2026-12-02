@@ -6,6 +6,7 @@ import { Subflujo, type NodoSubflujo } from './Subflujo'
 
 export { Decision, Evento, Funcion, Subflujo }
 export { SALIDA_SI_NO } from './Decision'
+export { Flecha, TIPOS_DE_FLECHA } from './Flecha'
 export { NodoBase, type NodoBaseProps, type Salida } from './NodoBase'
 export type { NodoDecision, NodoEvento, NodoFuncion, NodoSubflujo }
 
