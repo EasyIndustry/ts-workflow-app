@@ -1,0 +1,164 @@
+/* El panel del agente: va al costado del lienzo, como el de prueba. Arriba la conexión, al medio la charla, abajo el pedido. */
+.wf-agente {
+  box-sizing: border-box;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 380px;
+  height: 100%;
+  padding: 16px;
+  border-left: 1px solid var(--wf-borde);
+  background: var(--wf-tarjeta);
+  color: var(--wf-texto);
+  font-family: var(--wf-fuente);
+  font-size: 13px;
+}
+
+.wf-agente > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wf-agente h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.wf-agente p {
+  margin: 0;
+}
+
+.wf-agente-boton {
+  padding: 6px 10px;
+  border: 1px solid var(--wf-borde);
+  border-radius: 6px;
+  background: var(--wf-tarjeta);
+  color: var(--wf-texto);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.wf-agente-principal {
+  border-color: var(--wf-acento);
+  background: var(--wf-acento);
+  color: #ffffff;
+}
+
+.wf-agente-boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wf-agente-conexion {
+  flex: none;
+  border: 1px solid var(--wf-borde);
+  border-radius: 8px;
+}
+
+.wf-agente-conexion > summary {
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wf-agente-sector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 12px 12px;
+}
+
+.wf-agente-sector > .wf-agente-boton {
+  align-self: flex-start;
+}
+
+.wf-agente-nota {
+  color: var(--wf-tenue);
+  font-size: 12px;
+}
+
+.wf-agente-error {
+  color: #dc2626;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+/* La charla: ocupa lo que sobra y tiene su propio scroll. */
+.wf-agente-charla {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.wf-agente-persona {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 8px 10px;
+  border-radius: 10px 10px 2px 10px;
+  background: var(--wf-acento);
+  color: #ffffff;
+  white-space: pre-wrap;
+}
+
+.wf-agente-respuesta {
+  align-self: flex-start;
+  max-width: 95%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wf-agente-respuesta > p {
+  padding: 8px 10px;
+  border-radius: 10px 10px 10px 2px;
+  background: var(--wf-suave);
+  white-space: pre-wrap;
+}
+
+/* Lo que hizo con cada herramienta: una lista chica, con una marca a la izquierda. */
+.wf-agente-hechos {
+  margin: 0;
+  padding: 0 0 0 10px;
+  list-style: none;
+  border-left: 2px solid var(--wf-borde);
+  color: var(--wf-tenue);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.wf-agente-hecho-mal {
+  color: #dc2626;
+}
+
+.wf-agente-pedido {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wf-agente-pedido > textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--wf-borde);
+  border-radius: 8px;
+  background: var(--wf-tarjeta);
+  color: var(--wf-texto);
+  font: inherit;
+  resize: vertical;
+}
+
+.wf-agente-controles {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
