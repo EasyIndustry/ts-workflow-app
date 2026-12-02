@@ -118,4 +118,9 @@ export declare function esEntrada(nodo: NodoGuardado): boolean;
 export declare function esFin(nodo: NodoGuardado): boolean;
 /** Si el nodo es un rechazo: un fin que no termina el flujo, sino que no deja pasar la acción. */
 export declare function esRechazo(nodo: NodoGuardado): boolean;
+/**
+ * El papel del nodo para acomodarlo en el lienzo: por dónde arranca (`inicio`), otra forma de entrar (`entrada`, una interrupción),
+ * una entrada que no mueve el flujo (`lateral`) o un fin. Los demás no tienen un papel especial.
+ */
+export declare function rolParaAcomodar(nodo: NodoGuardado): 'inicio' | 'entrada' | 'lateral' | 'fin' | undefined;
 export {};

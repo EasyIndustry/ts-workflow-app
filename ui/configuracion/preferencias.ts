@@ -10,9 +10,11 @@ export interface Preferencias {
   guardado: 'automatico' | 'manual'
   /** Cómo se dibuja una decisión. */
   decision: 'peine' | 'tarjeta' | 'rombo'
+  /** Dónde pone «Acomodar» las interrupciones. */
+  entradas: 'primera-capa' | 'junto-al-destino' | 'carril'
 }
 
-export const PREFERENCIAS_DE_FABRICA: Preferencias = { inspector: 'barra', orientacion: 'vertical', guardado: 'automatico', decision: 'peine' }
+export const PREFERENCIAS_DE_FABRICA: Preferencias = { inspector: 'barra', orientacion: 'vertical', guardado: 'automatico', decision: 'peine', entradas: 'carril' }
 
 /**
  * Los ajustes que muestra la configuración. Sumar uno es agregar una entrada acá y su campo en `Preferencias`: la pantalla se arma
@@ -42,6 +44,15 @@ export const AJUSTES: readonly { clave: keyof Preferencias; titulo: string; opci
       { valor: 'peine', nombre: 'Peine', detalle: 'El rombo, y de cada salida un tramo recto con su texto a lo largo. Crece con las ramas.' },
       { valor: 'tarjeta', nombre: 'Tarjeta', detalle: 'La pregunta y una fila por rama, como una tabla. La más compacta con muchas ramas.' },
       { valor: 'rombo', nombre: 'Rombo fijo', detalle: 'El rombo de tamaño fijo, con los textos al costado. Alcanza para dos o tres ramas.' },
+    ],
+  },
+  {
+    clave: 'entradas',
+    titulo: 'Al acomodar, las interrupciones',
+    opciones: [
+      { valor: 'carril', nombre: 'En un carril aparte', detalle: 'Van al costado del flujo, a la altura de adonde llevan. Las que no lo desvían van del otro lado.' },
+      { valor: 'primera-capa', nombre: 'Junto al inicio', detalle: 'Todas en la primera capa, con el inicio. Con muchas, se apilan.' },
+      { valor: 'junto-al-destino', nombre: 'Junto a su destino', detalle: 'El inicio queda solo al principio; cada interrupción va justo antes de adonde lleva.' },
     ],
   },
   {
