@@ -49,7 +49,7 @@ function Propuesta({ entradas, orientacion, decision, compacta = false }: { entr
 const meta = {
   title: 'Acomodo/Propuestas',
   component: Propuesta,
-  args: { entradas: 'primera-capa', orientacion: 'horizontal', decision: 'tarjeta' },
+  args: { entradas: 'carril', orientacion: 'horizontal', decision: 'tarjeta' },
   argTypes: {
     entradas: { control: 'inline-radio', options: ['primera-capa', 'junto-al-destino', 'carril'] },
     orientacion: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
@@ -70,13 +70,13 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 /** Como se acomodaba hasta ahora: el inicio y las dieciséis interrupciones en la misma columna. */
-export const JuntoAlInicio: Story = { name: 'A · Junto al inicio (como antes)' }
+export const JuntoAlInicio: Story = { name: 'A · Junto al inicio (como antes)', args: { entradas: 'primera-capa' } }
 
 /** El inicio solo; cada interrupción justo antes de adonde lleva. Es el cambio más chico. */
 export const JuntoAlDestino: Story = { name: 'B · Junto a su destino', args: { entradas: 'junto-al-destino' } }
 
 /** El flujo principal limpio; las interrupciones en carriles al costado. */
-export const Carril: Story = { name: 'C · Carril aparte', args: { entradas: 'carril' } }
+export const Carril: Story = { name: 'C · Carril aparte (por defecto)', args: { entradas: 'carril' } }
 
 /** La propuesta C en vertical: el carril de las que desvían va a la izquierda y el de las laterales, a la derecha. */
 export const CarrilVertical: Story = { name: 'C · Carril aparte (vertical)', args: { entradas: 'carril', orientacion: 'vertical' } }

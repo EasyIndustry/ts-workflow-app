@@ -25,7 +25,7 @@ export type Rol = 'inicio' | 'entrada' | 'lateral' | 'fin'
  * Dónde van las entradas (interrupciones) al acomodar:
  * - `primera-capa`: todas en la primera capa, junto al inicio. Es como se acomodaba al principio.
  * - `junto-al-destino`: el inicio solo en la primera capa; cada entrada justo antes del nodo al que lleva.
- * - `carril`: el flujo principal se acomoda sin las entradas, y las entradas van en un carril aparte, al costado, cada una a la
+ * - `carril` (por defecto): el flujo principal se acomoda sin las entradas, y las entradas van en un carril aparte, al costado, cada una a la
  *   altura del nodo al que lleva. Las laterales van en un segundo carril, del otro lado, con su fin.
  */
 export type UbicacionDeEntradas = 'primera-capa' | 'junto-al-destino' | 'carril'
@@ -51,7 +51,7 @@ export interface Flecha {
 export type Posiciones = Record<string, { x: number; y: number }>
 
 export interface OpcionesDeAcomodo {
-  /** Por defecto, `primera-capa`. */
+  /** Por defecto, `carril`. */
   entradas?: UbicacionDeEntradas
 }
 
@@ -121,7 +121,7 @@ async function enCapas(nodos: readonly CajaDeNodo[], flechas: readonly Flecha[],
  * Devuelve la posición nueva de cada nodo. No sabe de React ni del lienzo: recibe tamaños, puntos de conexión, roles y flechas.
  */
 export async function acomodar(nodos: readonly CajaDeNodo[], flechas: readonly Flecha[], orientacion: Orientacion, opciones: OpcionesDeAcomodo = {}): Promise<Posiciones> {
-  const entradas = opciones.entradas ?? 'primera-capa'
+  const entradas = opciones.entradas ?? 'carril'
   if (entradas !== 'carril') return enCapas(nodos, flechas, orientacion, entradas)
   return enCarriles(nodos, flechas, orientacion)
 }
