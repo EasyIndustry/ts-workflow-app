@@ -1,5 +1,6 @@
-import { ReactFlowProvider } from '@xyflow/react'
+import { ReactFlowProvider, type Node } from '@xyflow/react'
 import { useMemo, useState } from 'react'
+import { rolParaAcomodar, type NodoGuardado } from '../../modelo/nodos.js'
 import { Lienzo, type LienzoProps } from '../canvas/Lienzo'
 import { Configuracion } from '../configuracion/Configuracion'
 import { usePreferencias } from '../configuracion/preferencias'
@@ -14,7 +15,7 @@ import { ContextoDelEditor, type Capacidad } from './contexto'
 import './editor.css'
 import { Paleta } from './Paleta'
 
-export type EditorProps = Omit<LienzoProps<NodoDeFlujo>, 'nodeTypes' | 'botones' | 'orientacion'> & {
+export type EditorProps = Omit<LienzoProps<NodoDeFlujo>, 'nodeTypes' | 'botones' | 'orientacion' | 'acomodo'> & {
   /** Las capacidades del registro, para elegir qué hace cada función. */
   capacidades: readonly Capacidad[]
   /** Los subflujos publicados que se pueden usar. */
@@ -34,6 +35,8 @@ export type EditorProps = Omit<LienzoProps<NodoDeFlujo>, 'nodeTypes' | 'botones'
 
 const SIN_SUBFLUJOS: readonly ContratoDeSubflujo[] = []
 
+const rolDeNodo = (n: Node) => rolParaAcomodar(n as NodoGuardado)
+
 /**
  * La app armada: el lienzo con los nodos y la paleta para agregarlos, el inspector donde la persona lo prefiera, el panel de prueba
  * y la configuración. Ocupa el alto y el ancho de su contenedor, que tiene que tener tamaño.
@@ -42,6 +45,7 @@ export function Editor({ capacidades, subflujos = SIN_SUBFLUJOS, tipo = 'maestro
   const [preferencias, cambiarPreferencias] = usePreferencias()
   const [configurando, setConfigurando] = useState(false)
   const [probando, setProbando] = useState(false)
+  const acomodo = useMemo(() => ({ entradas: preferencias.entradas, rolDeNodo }), [preferencias.entradas])
   const datos = useMemo(() => ({ capacidades, subflujos, tipo, onAbrirFlujo }), [capacidades, subflujos, tipo, onAbrirFlujo])
   return (
     <ContextoDelEditor.Provider value={datos}>
@@ -56,6 +60,7 @@ export function Editor({ capacidades, subflujos = SIN_SUBFLUJOS, tipo = 'maestro
               {...lienzo}
               nodeTypes={TIPOS_DE_NODO}
               orientacion={preferencias.orientacion}
+              acomodo={acomodo}
               colorMode={tema === 'oscuro' ? 'dark' : 'light'}
               botones={
                 <>

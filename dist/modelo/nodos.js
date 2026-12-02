@@ -43,3 +43,21 @@ export function esFin(nodo) {
 export function esRechazo(nodo) {
     return nodo.type === 'evento' && nodo.data.variante === 'fin' && nodo.data.rechazo === true;
 }
+/**
+ * El papel del nodo para acomodarlo en el lienzo: por dónde arranca (`inicio`), otra forma de entrar (`entrada`, una interrupción),
+ * una entrada que no mueve el flujo (`lateral`) o un fin. Los demás no tienen un papel especial.
+ */
+export function rolParaAcomodar(nodo) {
+    if (nodo.type !== 'evento')
+        return undefined;
+    switch (nodo.data.variante) {
+        case 'inicio':
+            return 'inicio';
+        case 'interrupcion':
+            return nodo.data.lateral ? 'lateral' : 'entrada';
+        case 'fin':
+            return 'fin';
+        default:
+            return undefined;
+    }
+}
