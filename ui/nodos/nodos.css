@@ -559,8 +559,9 @@
   text-transform: uppercase;
 }
 
-.wf-espera-franja-compacta > .wf-espera-tarjeta-cuerpo:empty {
-  display: none;
+.wf-espera-solo-franja > .wf-espera-franja {
+  border-bottom: none;
+  border-radius: 7px;
 }
 
 /* El nombre del evento sobre la flecha, cuando la espera tiene un solo punto de salida. */

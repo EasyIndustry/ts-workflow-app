@@ -23,6 +23,6 @@ export const useEstiloDeDecision = () => useContext(ContextoEstiloDeDecision)
  */
 export type EstiloDeEspera = 'circulo' | 'punto' | 'filas' | 'franja'
 
-export const ContextoEstiloDeEspera = createContext<EstiloDeEspera>('punto')
+export const ContextoEstiloDeEspera = createContext<EstiloDeEspera>('franja')
 
 export const useEstiloDeEspera = () => useContext(ContextoEstiloDeEspera)

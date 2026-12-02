@@ -10,7 +10,7 @@ import { TIPOS_DE_FLECHA, TIPOS_DE_NODO, type NodoDeFlujo } from './index'
  * «Conectados» ya tienen flechas y están amontonados, para probar «Acomodar». La orientación y cómo se
  * dibujan las decisiones se eligen en el panel «Controls».
  */
-function Muestra({ nodos, flechas = [], orientacion, decision = 'peine', espera = 'punto' }: { nodos: NodoDeFlujo[]; flechas?: Edge[]; orientacion?: Orientacion; decision?: EstiloDeDecision; espera?: EstiloDeEspera }) {
+function Muestra({ nodos, flechas = [], orientacion, decision = 'peine', espera = 'franja' }: { nodos: NodoDeFlujo[]; flechas?: Edge[]; orientacion?: Orientacion; decision?: EstiloDeDecision; espera?: EstiloDeEspera }) {
   return (
     <ContextoEstiloDeEspera.Provider value={espera}>
     <ContextoEstiloDeDecision.Provider value={decision}>
@@ -26,7 +26,7 @@ const meta = {
   title: 'Nodos',
   component: Muestra,
   // La orientación se cambia desde el panel «Controls» de Storybook.
-  args: { orientacion: 'vertical', decision: 'peine', espera: 'punto' },
+  args: { orientacion: 'vertical', decision: 'peine', espera: 'franja' },
   argTypes: {
     orientacion: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
     decision: { control: 'inline-radio', options: ['peine', 'tarjeta', 'rombo'] },

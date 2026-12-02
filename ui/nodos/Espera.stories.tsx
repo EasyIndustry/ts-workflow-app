@@ -60,7 +60,7 @@ function Propuesta({ espera, orientacion }: { espera: EstiloDeEspera; orientacio
 const meta = {
   title: 'Nodos/Espera: propuestas',
   component: Propuesta,
-  args: { espera: 'punto', orientacion: 'horizontal' },
+  args: { espera: 'franja', orientacion: 'horizontal' },
   argTypes: {
     espera: { control: 'inline-radio', options: ['punto', 'filas', 'franja', 'circulo'] },
     orientacion: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
@@ -79,13 +79,13 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 /** El dibujo a mano: el nombre arriba, el círculo adentro y un solo punto en el borde; cada flecha lleva el nombre de su evento. */
-export const ConUnPunto: Story = { name: 'A · Tarjeta con un punto (por defecto)' }
+export const ConUnPunto: Story = { name: 'A · Tarjeta con un punto (el dibujo)', args: { espera: 'punto' } }
 
 /** Una fila por evento al lado del círculo, cada una con su punto: no hace falta rotular las flechas. */
 export const ConFilas: Story = { name: 'B · Tarjeta con filas', args: { espera: 'filas' } }
 
 /** La más chica: el círculo va en la franja, junto al nombre, y los eventos en filas debajo. */
-export const Compacta: Story = { name: 'C · Tarjeta compacta', args: { espera: 'franja' } }
+export const Compacta: Story = { name: 'C · Tarjeta compacta (por defecto)', args: { espera: 'franja' } }
 
 /** Como era hasta ahora, para comparar. */
 export const Circulo: Story = { name: 'Antes · Círculo suelto', args: { espera: 'circulo' } }

@@ -67,11 +67,13 @@ function Circulo({ nombre, eventos, entrada, lateral, horizontal }: Dibujo) {
 
 /** La tarjeta común de las tres variantes rectangulares: la franja de arriba y el cuerpo, sin transparencia. */
 function Tarjeta({ franja, cuerpo, entrada, lateral, horizontal, clase, puntos }: { franja: ReactNode; cuerpo: ReactNode; entrada: boolean; lateral: boolean; horizontal: boolean; clase: string; puntos?: ReactNode }) {
+  // Sin cuerpo, la franja es toda la tarjeta: lleva las cuatro esquinas redondeadas.
+  const soloFranja = cuerpo === null || cuerpo === undefined
   return (
-    <div className={`wf-nodo wf-espera-tarjeta ${clase} ${horizontal ? 'wf-nodo-horizontal' : 'wf-nodo-vertical'}${lateral ? ' wf-espera-tarjeta-lateral' : ''}`}>
+    <div className={`wf-nodo wf-espera-tarjeta ${clase} ${horizontal ? 'wf-nodo-horizontal' : 'wf-nodo-vertical'}${lateral ? ' wf-espera-tarjeta-lateral' : ''}${soloFranja ? ' wf-espera-solo-franja' : ''}`}>
       {entrada && <Handle type="target" position={horizontal ? Position.Left : Position.Top} />}
       <div className="wf-nodo-tipo wf-espera-franja">{franja}</div>
-      <div className="wf-nodo-cuerpo wf-espera-tarjeta-cuerpo">{cuerpo}</div>
+      {!soloFranja && <div className="wf-nodo-cuerpo wf-espera-tarjeta-cuerpo">{cuerpo}</div>}
       {puntos}
     </div>
   )
