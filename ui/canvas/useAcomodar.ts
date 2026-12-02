@@ -78,3 +78,19 @@ export function AcomodarAlAbrir() {
   })
   return null
 }
+
+/**
+ * Acomoda cada vez que cambia `clave` (no al principio). Sirve para que algo de afuera del lienzo, como el panel del agente, pida
+ * acomodar. Espera a que los nodos nuevos estén medidos. Va adentro del lienzo y no dibuja nada.
+ */
+export function AcomodarCuando({ clave }: { clave: number }) {
+  const [acomodarAhora] = useAcomodar()
+  const medidos = useNodesInitialized()
+  const hecho = useRef(clave)
+  useEffect(() => {
+    if (hecho.current === clave || !medidos) return
+    hecho.current = clave
+    requestAnimationFrame(() => void acomodarAhora())
+  })
+  return null
+}

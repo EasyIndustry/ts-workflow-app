@@ -12,6 +12,7 @@
     "compilar": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.servidor.json"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0",
     "@xyflow/react": "12.12.1",
     "elkjs": "0.12.1",
     "react": "19.3.1",
@@ -38,6 +39,10 @@
     "./cliente": {
       "types": "./dist/cliente/almacenHttp.d.ts",
       "default": "./dist/cliente/almacenHttp.js"
+    },
+    "./conectores": {
+      "types": "./dist/cliente/conectores/index.d.ts",
+      "default": "./dist/cliente/conectores/index.js"
     }
   },
   "bin": {

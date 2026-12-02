@@ -1,7 +1,10 @@
 import { ReactFlowProvider, type Node } from '@xyflow/react'
 import { useMemo, useState } from 'react'
 import { rolParaAcomodar, type NodoGuardado } from '../../modelo/nodos.js'
+import type { ConectorDeAgente } from '../../modelo/agente.js'
+import { PanelDeAgente, type ServicioDeAgente } from '../agente/PanelDeAgente'
 import { Lienzo, type LienzoProps } from '../canvas/Lienzo'
+import { AcomodarCuando } from '../canvas/useAcomodar'
 import { Configuracion } from '../configuracion/Configuracion'
 import { usePreferencias } from '../configuracion/preferencias'
 import type { ContratoDeSubflujo, TipoDeFlujo } from '../flujos/almacen'
@@ -29,6 +32,12 @@ export type EditorProps = Omit<LienzoProps<NodoDeFlujo>, 'nodeTypes' | 'botones'
    * no ejecuta nada y la persona elige por dónde sigue en cada decisión.
    */
   prueba?: { ejecutor?: Ejecutor; registros?: readonly RegistroDePrueba[] }
+  /**
+   * El modo agente: un chat con un servicio de IA que trabaja sobre el flujo del lienzo. `conectores` son los ya armados (por
+   * ejemplo, el del servidor del sistema); `servicios`, a los que la persona se conecta desde el panel con sus datos (hay de
+   * fábrica en `ts-workflow-app/conectores`). Sin esta prop, no se ofrece.
+   */
+  agente?: { conectores?: readonly ConectorDeAgente[]; servicios?: readonly ServicioDeAgente[] }
   /** Por defecto, claro. */
   tema?: 'claro' | 'oscuro'
 }
@@ -41,10 +50,12 @@ const rolDeNodo = (n: Node) => rolParaAcomodar(n as NodoGuardado)
  * La app armada: el lienzo con los nodos y la paleta para agregarlos, el inspector donde la persona lo prefiera, el panel de prueba
  * y la configuración. Ocupa el alto y el ancho de su contenedor, que tiene que tener tamaño.
  */
-export function Editor({ capacidades, subflujos = SIN_SUBFLUJOS, tipo = 'maestro', onAbrirFlujo, prueba, tema = 'claro', children, ...lienzo }: EditorProps) {
+export function Editor({ capacidades, subflujos = SIN_SUBFLUJOS, tipo = 'maestro', onAbrirFlujo, prueba, agente, tema = 'claro', children, ...lienzo }: EditorProps) {
   const [preferencias, cambiarPreferencias] = usePreferencias()
   const [configurando, setConfigurando] = useState(false)
-  const [probando, setProbando] = useState(false)
+  // El panel que ocupa el costado del lienzo, en lugar de la barra del inspector.
+  const [panel, setPanel] = useState<'prueba' | 'agente' | null>(null)
+  const [acomodos, setAcomodos] = useState(0)
   const acomodo = useMemo(() => ({ entradas: preferencias.entradas, rolDeNodo }), [preferencias.entradas])
   const datos = useMemo(() => ({ capacidades, subflujos, tipo, onAbrirFlujo }), [capacidades, subflujos, tipo, onAbrirFlujo])
   return (
@@ -64,7 +75,12 @@ export function Editor({ capacidades, subflujos = SIN_SUBFLUJOS, tipo = 'maestro
               colorMode={tema === 'oscuro' ? 'dark' : 'light'}
               botones={
                 <>
-                  <button type="button" onClick={() => setProbando(!probando)} aria-pressed={probando}>
+                  {agente && (
+                    <button type="button" onClick={() => setPanel(panel === 'agente' ? null : 'agente')} aria-pressed={panel === 'agente'}>
+                      Agente
+                    </button>
+                  )}
+                  <button type="button" onClick={() => setPanel(panel === 'prueba' ? null : 'prueba')} aria-pressed={panel === 'prueba'}>
                     Probar
                   </button>
                   <button type="button" onClick={() => setConfigurando(true)}>
@@ -74,15 +90,22 @@ export function Editor({ capacidades, subflujos = SIN_SUBFLUJOS, tipo = 'maestro
               }
             >
               <Paleta />
+              <AcomodarCuando clave={acomodos} />
               {preferencias.inspector === 'tarjeta' && <TarjetaFlotante />}
               {children}
             </Lienzo>
           </div>
-          {/* Mientras se prueba, el panel de prueba ocupa el lugar de la barra del inspector. */}
-          {probando ? (
-            <PanelDePrueba ejecutor={prueba?.ejecutor} registros={prueba?.registros} onCerrar={() => setProbando(false)} />
+          {/* Mientras se prueba o se trabaja con el agente, ese panel ocupa el lugar de la barra del inspector. */}
+          {panel === 'prueba' ? (
+            <PanelDePrueba ejecutor={prueba?.ejecutor} registros={prueba?.registros} onCerrar={() => setPanel(null)} />
           ) : (
-            preferencias.inspector === 'barra' && <BarraLateral />
+            panel !== 'agente' && preferencias.inspector === 'barra' && <BarraLateral />
+          )}
+          {/* El panel del agente queda montado aunque se cierre: así no se pierde la conversación. */}
+          {agente && (
+            <div className="wf-editor-agente" hidden={panel !== 'agente'}>
+              <PanelDeAgente conectores={agente.conectores} servicios={agente.servicios} onAcomodar={() => setAcomodos((n) => n + 1)} onCerrar={() => setPanel(null)} />
+            </div>
           )}
         </div>
         <Configuracion abierta={configurando} onCerrar={() => setConfigurando(false)} preferencias={preferencias} onCambio={cambiarPreferencias} />

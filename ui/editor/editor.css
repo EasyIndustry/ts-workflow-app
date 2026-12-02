@@ -8,3 +8,12 @@
   flex: 1;
   min-width: 0;
 }
+
+.wf-editor-agente {
+  flex: none;
+  height: 100%;
+}
+
+.wf-editor-agente[hidden] {
+  display: none;
+}
