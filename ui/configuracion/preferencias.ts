@@ -14,7 +14,7 @@ export interface Preferencias {
   entradas: 'primera-capa' | 'junto-al-destino' | 'carril'
 }
 
-export const PREFERENCIAS_DE_FABRICA: Preferencias = { inspector: 'barra', orientacion: 'vertical', guardado: 'automatico', decision: 'peine', entradas: 'primera-capa' }
+export const PREFERENCIAS_DE_FABRICA: Preferencias = { inspector: 'barra', orientacion: 'vertical', guardado: 'automatico', decision: 'peine', entradas: 'carril' }
 
 /**
  * Los ajustes que muestra la configuración. Sumar uno es agregar una entrada acá y su campo en `Preferencias`: la pantalla se arma
@@ -50,9 +50,9 @@ export const AJUSTES: readonly { clave: keyof Preferencias; titulo: string; opci
     clave: 'entradas',
     titulo: 'Al acomodar, las interrupciones',
     opciones: [
+      { valor: 'carril', nombre: 'En un carril aparte', detalle: 'Van al costado del flujo, a la altura de adonde llevan. Las que no lo desvían van del otro lado.' },
       { valor: 'primera-capa', nombre: 'Junto al inicio', detalle: 'Todas en la primera capa, con el inicio. Con muchas, se apilan.' },
       { valor: 'junto-al-destino', nombre: 'Junto a su destino', detalle: 'El inicio queda solo al principio; cada interrupción va justo antes de adonde lleva.' },
-      { valor: 'carril', nombre: 'En un carril aparte', detalle: 'Van al costado del flujo, a la altura de adonde llevan. Las que no lo desvían van del otro lado.' },
     ],
   },
   {

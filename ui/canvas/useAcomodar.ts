@@ -5,7 +5,7 @@ import { useOrientacion } from './orientacion'
 
 /** Cómo acomoda el lienzo: dónde van las entradas y cómo saber el papel de cada nodo. */
 export interface AjustesDeAcomodo {
-  /** Por defecto, `primera-capa`. */
+  /** Por defecto, `carril`. */
   entradas?: UbicacionDeEntradas
   /** El papel de un nodo (inicio, entrada, lateral, fin). Sin esta función, se deduce de sus puntos de conexión. */
   rolDeNodo?: (nodo: Node) => Rol | undefined
