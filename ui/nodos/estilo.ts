@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react'
+import type { FormaDeVuelta } from './vueltas'
 
 /**
  * Cómo se dibuja una decisión:
@@ -26,3 +27,10 @@ export type EstiloDeEspera = 'circulo' | 'punto' | 'filas' | 'franja'
 export const ContextoEstiloDeEspera = createContext<EstiloDeEspera>('franja')
 
 export const useEstiloDeEspera = () => useContext(ContextoEstiloDeEspera)
+
+export type { FormaDeVuelta } from './vueltas'
+
+/** Cómo se dibuja una flecha que vuelve hacia atrás (ver `FormaDeVuelta`). */
+export const ContextoFormaDeVuelta = createContext<FormaDeVuelta>('rodeo')
+
+export const useFormaDeVuelta = () => useContext(ContextoFormaDeVuelta)

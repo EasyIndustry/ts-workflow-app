@@ -12,11 +12,13 @@ export interface Preferencias {
   decision: 'peine' | 'tarjeta' | 'rombo'
   /** Cómo se dibujan las esperas y las interrupciones. */
   espera: 'punto' | 'filas' | 'franja' | 'circulo'
+  /** Cómo se dibujan las flechas que vuelven hacia atrás. */
+  vuelta: 'rodeo' | 'arco' | 'por-arriba' | 'curva'
   /** Dónde pone «Acomodar» las interrupciones. */
   entradas: 'primera-capa' | 'junto-al-destino' | 'carril'
 }
 
-export const PREFERENCIAS_DE_FABRICA: Preferencias = { inspector: 'barra', orientacion: 'vertical', guardado: 'automatico', decision: 'peine', espera: 'franja', entradas: 'carril' }
+export const PREFERENCIAS_DE_FABRICA: Preferencias = { inspector: 'barra', orientacion: 'vertical', guardado: 'automatico', decision: 'peine', espera: 'franja', vuelta: 'rodeo', entradas: 'carril' }
 
 /**
  * Los ajustes que muestra la configuración. Sumar uno es agregar una entrada acá y su campo en `Preferencias`: la pantalla se arma
@@ -56,6 +58,16 @@ export const AJUSTES: readonly { clave: keyof Preferencias; titulo: string; opci
       { valor: 'punto', nombre: 'Tarjeta con un punto', detalle: 'El nombre arriba y el círculo adentro. Todas las flechas salen de un punto y llevan el nombre de su evento.' },
       { valor: 'filas', nombre: 'Tarjeta con filas', detalle: 'El círculo a la izquierda y una fila por evento, cada una con su punto en el borde.' },
       { valor: 'circulo', nombre: 'Círculo suelto', detalle: 'El círculo de borde doble, con el nombre al lado y un tramo por evento.' },
+    ],
+  },
+  {
+    clave: 'vuelta',
+    titulo: 'Las flechas que vuelven hacia atrás',
+    opciones: [
+      { valor: 'rodeo', nombre: 'Rodeo', detalle: 'Salen derecho, pasan por afuera de los nodos con líneas rectas y entran derecho.' },
+      { valor: 'arco', nombre: 'Arco', detalle: 'Un arco amplio por arriba o por abajo de los nodos.' },
+      { valor: 'por-arriba', nombre: 'Entran por arriba', detalle: 'Llegan al nodo por arriba (o por el costado), no por su entrada: se distinguen de lo que llega de frente.' },
+      { valor: 'curva', nombre: 'Curva de fábrica', detalle: 'La curva de siempre: pasa por debajo de los nodos.' },
     ],
   },
   {
