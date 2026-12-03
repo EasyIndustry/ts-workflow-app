@@ -127,3 +127,13 @@ const conDestinos = {
 export const DecisionConMuchasRamasPeine: Story = { name: 'Decisión con muchas ramas: peine', args: { ...conDestinos, decision: 'peine' } }
 export const DecisionConMuchasRamasTarjeta: Story = { name: 'Decisión con muchas ramas: tarjeta', args: { ...conDestinos, decision: 'tarjeta' } }
 export const DecisionConMuchasRamasRombo: Story = { name: 'Decisión con muchas ramas: rombo fijo', args: { ...conDestinos, decision: 'rombo' } }
+
+const PREGUNTA_LARGA = '¿El pedido está abierto y no: el pedido es un borrador y no: el campo «garantía» es Con garantía y no: el campo «estado» es Pendiente de cotización y diagnóstico?'
+const larga: NodoDeFlujo = { id: 'larga', type: 'decision', ...en(0, 0), data: { nombre: PREGUNTA_LARGA, ramas: [{ id: 'si', nombre: 'sí' }] } }
+const corta: NodoDeFlujo = { id: 'corta', type: 'decision', ...en(420, 0), data: { nombre: '¿Tiene garantía?', ramas: [{ id: 'si', nombre: 'sí' }] } }
+
+/** Una pregunta larga: el rombo crece con ella hasta el doble y, si ni así entra, la corta con «…» (entera en el tooltip). */
+export const DecisionConPreguntaLarga: Story = { name: 'Decisión con pregunta larga', args: { nodos: [larga, corta], orientacion: 'horizontal' } }
+
+/** La misma pregunta larga con la decisión como tarjeta: el texto baja de renglón y la tarjeta no pasa de su ancho máximo. */
+export const DecisionConPreguntaLargaTarjeta: Story = { name: 'Decisión con pregunta larga: tarjeta', args: { nodos: [larga, corta], orientacion: 'horizontal', decision: 'tarjeta' } }
