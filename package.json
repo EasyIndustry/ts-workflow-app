@@ -1,6 +1,6 @@
 {
   "name": "ts-workflow-app",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "App genérica de flujos sobre ts-workflow-core y ts-workflow-plugins: la interfaz para que una persona vea, controle y publique flujos. No lleva lógica de negocio de nadie.",
   "type": "module",
